@@ -17,6 +17,7 @@ public class VendasController : Controller
     }
 
     [HttpGet]
+    [AllowAnonymous]
     public IActionResult Index()
     {
         return View();

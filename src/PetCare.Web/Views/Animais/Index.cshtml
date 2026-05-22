@@ -1,12 +1,78 @@
-@{
-    ViewData["Title"] = "Gestão de Animais";
+﻿@{
+    ViewData["Title"] = "Animais";
 }
 
-<div class="header-container">
-    <h1 class="page-title">Animais</h1>
-    <a href="/Animais/Cadastro" class="btn-primary">Novo Animal</a>
+<div class="page-header">
+        <div class="title-area">
+          <h1><i class="fas fa-paw" style="color:var(--verde-d)"></i> Animais</h1>
+          <p>Cadastre e gerencie os animais da clínica.</p>
+        </div>
+      </div>
+      <div class="vendas-toolbar">
+        <div class="search-input-wrap">
+          <i class="fas fa-search"></i>
+          <input type="text" class="search-input" oninput="renderAnimais(this.value)" placeholder="Buscar por nome do animal, raça ou tutor..."/>
+        </div>
+        <button class="btn-sm btn-green" onclick="abrirModalAnimal()"><i class="fas fa-plus"></i> Novo Animal</button>
+      </div>
+      <div class="animals-grid" id="animalsGrid"></div>
+      
+      <footer class="sys-footer" style="text-align: left; padding: 20px 0;">
+        Mostrando <span id="animalCount">6</span> animais cadastrados
+      </footer>
+
+<!-- Modal Novo Animal -->
+<div class="modal-overlay" id="modalAnimal">
+  <div class="modal-box" style="max-width: 550px;">
+    <h3><i class="fas fa-paw" style="color:var(--verde-d);margin-right:8px"></i>Novo Animal</h3>
+    
+    <!-- Grid 2x2: Nome, Data Nasc, Peso, Sexo -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px;">
+      <div class="form-group">
+        <label>Nome</label>
+        <input type="text" id="animalNome" placeholder="Nome do pet..."/>
+      </div>
+      <div class="form-group">
+        <label>Data de Nascimento</label>
+        <input type="date" id="animalDataNasc"/>
+      </div>
+      <div class="form-group">
+        <label>Peso (kg)</label>
+        <input type="text" id="animalPeso" placeholder="Ex: 10kg"/>
+      </div>
+      <div class="form-group">
+        <label>Sexo</label>
+        <select id="animalSexo" style="width:100%; padding:12px; border:2px solid var(--cinza-2); border-radius:var(--radius-s); font-family:'DM Sans'; outline:none; background:var(--cinza);">
+          <option value="Macho">Macho</option>
+          <option value="Fêmea">Fêmea</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Tutor: Barra de pesquisa -->
+    <div class="form-group">
+      <label>Tutor</label>
+      <div class="search-input-wrap" style="width: 100%;">
+        <input type="text" id="animalTutor" class="search-input" placeholder="Pesquisar tutor cadastrado..."/>
+      </div>
+    </div>
+
+    <!-- Especie e Raça -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+      <div class="form-group">
+        <label>Espécie</label>
+        <input type="text" id="animalEspecie" placeholder="Ex: Cachorro, Gato..."/>
+      </div>
+      <div class="form-group">
+        <label>Raça</label>
+        <input type="text" id="animalRaca" placeholder="Ex: Poodle, Persa..."/>
+      </div>
+    </div>
+
+    <div class="modal-btns">
+      <button class="modal-btn modal-btn-cancel" onclick="fecharModalAnimal()">Cancelar</button>
+      <button class="modal-btn modal-btn-send" style="background:var(--verde-d)" onclick="salvarAnimal()">Salvar Animal <i class="fas fa-check"></i></button>
+    </div>
+  </div>
 </div>
 
-<div class="content-container">
-    <p>Listagem de animais em desenvolvimento...</p>
-</div>

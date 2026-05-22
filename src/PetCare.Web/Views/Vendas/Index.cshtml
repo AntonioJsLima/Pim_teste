@@ -1,11 +1,63 @@
-@{
-    ViewData["Title"] = "Vendas e Serviços";
+﻿@{
+    ViewData["Title"] = "Vendas";
 }
 
-<div class="header-container">
-    <h1 class="page-title">Vendas</h1>
+<div class="page-header">
+        <h2><i class="fas fa-cart-shopping" style="color:var(--roxo);margin-right:8px"></i>Vendas</h2>
+        <p>Histórico de vendas do dia</p>
+      </div>
+      <div class="vendas-toolbar">
+        <div class="search-input-wrap"><i class="fas fa-search"></i><input type="text" class="search-input" oninput="renderVendas(this.value)" placeholder="Buscar..."/></div>
+        <button class="btn-sm btn-green" onclick="abrirModalVenda()">Nova Venda</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Data</th>
+              <th>Tutor</th>
+              <th>Forma de Pagamento</th>
+              <th>Valor Total</th>
+            </tr>
+          </thead>
+          <tbody id="tabelaVendas"></tbody>
+        </table>
+      </div>
+
+<!-- Modal Nova Venda -->
+<div class="modal-overlay" id="modalVenda">
+  <div class="modal-box" style="max-width: 450px;">
+    <h3><i class="fas fa-cart-plus" style="color:var(--verde-d);margin-right:8px"></i>Nova Venda</h3>
+    <div class="form-group" style="margin-top:15px">
+      <label>Tutor</label>
+      <input type="text" id="vendaTutor" placeholder="Nome do tutor..."/>
+    </div>
+    <div class="form-group">
+      <label>Data da Venda</label>
+      <input type="date" id="vendaData"/>
+    </div>
+    <div class="form-group">
+      <label>Valor Total (R$)</label>
+      <input type="number" id="vendaValor" step="0.01" placeholder="0,00"/>
+    </div>
+    <div class="form-group">
+      <label>Forma de Pagamento</label>
+      <select id="vendaPagto" style="width:100%; padding:12px; border:2px solid var(--cinza-2); border-radius:var(--radius-s); font-family:'DM Sans'; outline:none; background:var(--cinza);">
+        <option value="Dinheiro">Dinheiro</option>
+        <option value="PIX">PIX</option>
+        <option value="Cartão Crédito">Cartão de Crédito</option>
+        <option value="Cartão Débito">Cartão Débito</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Observação</label>
+      <input type="text" id="vendaObs" placeholder="Ex: Consulta, Vacina, Banho..."/>
+    </div>
+    <div class="modal-btns">
+      <button class="modal-btn modal-btn-cancel" onclick="fecharModalVenda()">Cancelar</button>
+      <button class="modal-btn modal-btn-send" onclick="salvarVenda()">Salvar Venda <i class="fas fa-check"></i></button>
+    </div>
+  </div>
 </div>
 
-<div class="content-container">
-    <p>Registro de vendas em desenvolvimento...</p>
-</div>

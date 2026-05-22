@@ -16,6 +16,7 @@ public class RelatoriosController : Controller
     }
 
     [HttpGet]
+    [AllowAnonymous]
     public IActionResult Index()
     {
         return View();

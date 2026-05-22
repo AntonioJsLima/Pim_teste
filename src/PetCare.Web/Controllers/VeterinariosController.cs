@@ -17,6 +17,7 @@ public class VeterinariosController : Controller
     }
 
     [HttpGet]
+    [AllowAnonymous]
     public IActionResult Index()
     {
         return View();

@@ -1,4 +1,4 @@
-@{
+﻿@{
     Layout = null;
 }
 
@@ -22,6 +22,7 @@
     <link rel="stylesheet" href="~/css/base.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/login.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/petcare.css" asp-append-version="true" />
 </head>
 <body>
 
@@ -74,7 +75,7 @@
                 <label>Senha</label>
                 <div class="input-wrap">
                     <i class="fas fa-lock"></i>
-                    <input type="password" id="loginPass" placeholder="••••••••" required />
+                        <input type="password" id="loginPass" placeholder="••••••••" required />
                 </div>
             </div>
 
@@ -90,7 +91,7 @@
 
         <div style="text-align:center;margin-top:30px;font-size:.75rem;color:var(--texto-s)">
             <i class="fas fa-shield-halved" style="color:var(--verde-d)"></i>
-            Acesso restrito — PetCare Goiânia © 2026
+            Acesso restrito - PetCare Goiânia © 2026
         </div>
     </div>
 </div>
@@ -118,14 +119,22 @@
         const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
 
         if (error) {
+            console.error('Erro na autenticação:', error.message);
             document.getElementById('loginErrorMessage').textContent = error.message;
             document.getElementById('loginError').classList.add('show');
             btnLogin.disabled = false;
         } else {
+            console.log('Login bem-sucedido! Salvando token...');
             // Armazena o token para uso nas chamadas de API
             localStorage.setItem('pc_access_token', data.session.access_token);
             localStorage.setItem('pc_user_email', data.user.email);
-            window.location.href = '/';
+            
+            console.log('Token salvo. Redirecionando para a Home...');
+            
+            // Pequeno delay para garantir que o localStorage foi processado
+            setTimeout(() => {
+                window.location.href = '/Home/Index';
+            }, 100);
         }
     });
 
@@ -138,3 +147,4 @@
 </script>
 </body>
 </html>
+

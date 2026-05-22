@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="utf-8" />
@@ -18,33 +18,37 @@
     <link rel="stylesheet" href="~/css/base.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/layout.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/petcare.css" asp-append-version="true" />
     @await RenderSectionAsync("Styles", required: false)
 </head>
 <body>
-    <header class="sys-header">
-        @await Html.PartialAsync("_Header")
-    </header>
-    
-    <div class="sys-body">
-        <nav class="sidebar">
-            @await Html.PartialAsync("_Sidebar")
-        </nav>
-        
-        <main class="main-content">
-            @RenderBody()
-        </main>
-    </div>
+    <div class="tela ativa" id="tela-sistema">
+        <header class="sys-header">
+            @await Html.PartialAsync("_Header")
+        </header>
 
-    <div class="toast" id="toast">
-        <i class="fas fa-circle-check"></i> 
-        <span id="toastMsg">Operação realizada!</span>
-    </div>
+        <div class="sys-body">
+            <nav class="sidebar">
+                @await Html.PartialAsync("_Sidebar")
+            </nav>
 
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    @await RenderSectionAsync("Scripts", required: false)
+            <main class="main-content">
+                @RenderBody()
+            </main>
+        </div>
+
+        <div class="toast" id="toast">
+            <i class="fas fa-circle-check"></i>
+            <span id="toastMsg">Operação realizada!</span>
+        </div>
+
+        <script src="~/lib/jquery/dist/jquery.min.js"></script>
+        <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+        @await RenderSectionAsync("Scripts", required: false)
+
     
-    <script>
+    </div>
+        <script>
         // Verificação Global de Autenticação
         (function checkAuth() {
             const token = localStorage.getItem('pc_access_token');
@@ -87,3 +91,4 @@
     </script>
 </body>
 </html>
+

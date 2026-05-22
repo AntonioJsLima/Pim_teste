@@ -17,12 +17,14 @@ public class AgendamentosController : Controller
     }
 
     [HttpGet]
+    [AllowAnonymous]
     public IActionResult Index()
     {
         return View();
     }
 
     [HttpGet("Novo")]
+    [AllowAnonymous]
     public IActionResult Novo()
     {
         return View();

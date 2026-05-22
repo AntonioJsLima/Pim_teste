@@ -16,6 +16,7 @@ public class HistoricosController : Controller
     }
 
     [HttpGet("Animal/{animalId:long}")]
+    [AllowAnonymous]
     public IActionResult Index(long animalId)
     {
         ViewBag.AnimalId = animalId;

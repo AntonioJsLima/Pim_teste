@@ -17,12 +17,14 @@ public class TutoresController : Controller
     }
 
     [HttpGet]
+    [AllowAnonymous]
     public IActionResult Index()
     {
         return View();
     }
 
     [HttpGet("Cadastro")]
+    [AllowAnonymous]
     public IActionResult Cadastro()
     {
         return View();

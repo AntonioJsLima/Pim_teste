@@ -17,6 +17,7 @@ public class LembretesController : Controller
     }
 
     [HttpGet]
+    [AllowAnonymous]
     public IActionResult Index()
     {
         return View();

@@ -17,12 +17,14 @@ public class ProntuariosController : Controller
     }
 
     [HttpGet]
+    [AllowAnonymous]
     public IActionResult Index()
     {
         return View();
     }
 
     [HttpGet("Registro")]
+    [AllowAnonymous]
     public IActionResult Registro()
     {
         return View();

@@ -1,12 +1,99 @@
-@{
-    ViewData["Title"] = "Gestão de Tutores";
+﻿@{
+    ViewData["Title"] = "Tutores";
 }
 
-<div class="header-container">
-    <h1 class="page-title">Tutores</h1>
-    <a href="/Tutores/Cadastro" class="btn-primary">Novo Tutor</a>
+<div class="page-header">
+        <h2><i class="fas fa-users" style="color:var(--teal);margin-right:8px"></i>Tutores</h2>
+        <p>Cadastre e gerencie os responsáveis pelos animais</p>
+      </div>
+
+      <!-- Detalhe do tutor (oculto por padrão) -->
+      <div class="tutor-detail-panel" id="tutorDetailPanel">
+        <button class="back-btn" onclick="voltarTutores()"><i class="fas fa-arrow-left"></i> Voltar para lista</button>
+        <div class="tutor-detail-top">
+          <div class="tutor-detail-av" id="dtAv">M</div>
+          <div class="tutor-info-block">
+            <h3 id="dtNome">Nome</h3>
+            <p id="dtInfo">info</p>
+          </div>
+          <button class="btn-sm btn-outline-sm" style="margin-left:auto"><i class="fas fa-pen"></i> Editar</button>
+        </div>
+        <div class="tutor-stats-row">
+          <div class="tutor-stat"><strong id="dtConsultas">0</strong><span>Consultas</span></div>
+          <div class="tutor-stat"><strong id="dtGasto">R$0</strong><span>Total Gasto</span></div>
+        </div>
+        <div class="dash-card">
+          <h4>Histórico de Atendimentos</h4>
+          <div class="recent-list" id="dtHistorico"></div>
+        </div>
+      </div>
+
+      <div id="tutoresListaArea">
+        <div class="tutores-toolbar">
+          <div class="search-input-wrap">
+            <i class="fas fa-search"></i>
+            <input type="text" class="search-input" id="tutorSearch" oninput="renderTutores(this.value)" placeholder="Buscar por nome, telefone ou animal..."/>
+          </div>
+          <button class="btn-sm btn-green" onclick="abrirModalTutor()"><i class="fas fa-user-plus"></i> Novo Tutor</button>
+        </div>
+        <div class="tutor-grid" id="tutorGrid"></div>
+      </div>
+
+<!-- Modal Novo Tutor -->
+<div class="modal-overlay" id="modalTutor">
+  <div class="modal-box" style="max-width: 550px;">
+    <h3><i class="fas fa-user-plus" style="color:var(--teal);margin-right:8px"></i>Novo Tutor</h3>
+    
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px;">
+      <div class="form-group">
+        <label>Nome Completo</label>
+        <input type="text" id="tutorNome" placeholder="Ex: Maria Joaquina..."/>
+      </div>
+      <div class="form-group">
+        <label>CPF</label>
+        <input type="text" id="tutorCpf" placeholder="000.000.000-00"/>
+      </div>
+      <div class="form-group">
+        <label>Telefone / WhatsApp</label>
+        <input type="text" id="tutorTel" placeholder="(00) 00000-0000"/>
+      </div>
+      <div class="form-group">
+        <label>E-mail</label>
+        <input type="email" id="tutorEmail" placeholder="email@exemplo.com"/>
+      </div>
+    </div>
+
+    <h4 style="color: var(--verde-d); margin: 10px 0; font-family: 'DM Sans'; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">Endereço</h4>
+    
+    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 15px;">
+      <div class="form-group">
+        <label>Rua</label>
+        <input type="text" id="tutorRua" placeholder="Rua..."/>
+      </div>
+      <div class="form-group">
+        <label>Número</label>
+        <input type="text" id="tutorNum" placeholder="123"/>
+      </div>
+    </div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px;">
+      <div class="form-group">
+        <label>Bairro</label>
+        <input type="text" id="tutorBairro" placeholder="Bairro..."/>
+      </div>
+      <div class="form-group">
+        <label>Cidade</label>
+        <input type="text" id="tutorCidade" placeholder="Cidade..."/>
+      </div>
+      <div class="form-group">
+        <label>Estado</label>
+        <input type="text" id="tutorEstado" placeholder="UF"/>
+      </div>
+    </div>
+
+    <div class="modal-btns">
+      <button class="modal-btn modal-btn-cancel" onclick="fecharModalTutor()">Cancelar</button>
+      <button class="modal-btn modal-btn-send" style="background:var(--teal)" onclick="salvarTutor()">Cadastrar Tutor <i class="fas fa-check"></i></button>
+    </div>
+  </div>
 </div>
 
-<div class="content-container">
-    <p>Listagem de tutores em desenvolvimento...</p>
-</div>

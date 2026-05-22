@@ -16,6 +16,7 @@ public class DashboardController : Controller
     }
 
     [HttpGet]
+    [AllowAnonymous]
     public IActionResult Index()
     {
         return View();
